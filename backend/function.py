@@ -210,6 +210,21 @@ def configure_parking(video_id: int, spaces: list):
         "video_id": video_id,
         "spaces": spaces
         }
+    
+def get_parking_summary(video_id):
+    session = Session()
+    result = session.query(ParkingResults).filter(ParkingResults.video_id == video_id).first()
+    if result is None:
+        session.close()
+        return None
+    data = {
+        "total_spaces": result.total_spaces,
+        "occupied_spaces": result.occupied_spaces,
+        "available_spaces": result.available_spaces,
+        "occupancy_percentage": result.occupancy_percentage
+    }
+    session.close()
+    return data
 
 def get_parking_history():
     session = Session()
