@@ -210,3 +210,19 @@ def configure_parking(video_id: int, spaces: list):
         "video_id": video_id,
         "spaces": spaces
         }
+
+def get_dashboard_summary():
+    session = Session()
+    traffic = session.query(TrafficResults).all()
+    parking = session.query(ParkingResults).all()
+    result = {
+        "total_traffic_records": len(traffic),
+        "total_incoming": sum(x.incoming for x in traffic),
+        "total_outgoing": sum(x.outgoing for x in traffic),
+        "total_parking_spaces": sum(x.total_spaces for x in parking),
+        "occupied_spaces": sum(x.occupied_spaces for x in parking),
+        "available_spaces": sum(x.available_spaces for x in parking)
+    }
+    session.close()
+    return result
+
