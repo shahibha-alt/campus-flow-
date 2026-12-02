@@ -1,4 +1,3 @@
-# campus-flow-
 # CampusFlow -- Activity Submission
 
 ## 1. problem statement
