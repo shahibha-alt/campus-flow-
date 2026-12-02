@@ -211,6 +211,22 @@ def configure_parking(video_id: int, spaces: list):
         "spaces": spaces
         }
 
+def get_parking_history():
+    session = Session()
+    records = session.query(ParkingHistory).all()
+    result = []
+    for record in records:
+        result.append({
+            "video_id": record.video_id,
+            "total_spaces": record.total_spaces,
+            "occupied_spaces": record.occupied_spaces,
+            "available_spaces": record.available_spaces,
+            "occupancy_percentage": record.occupancy_percentage,
+            "recorded_at": record.recorded_at
+        })
+    session.close()
+    return result
+    
 def get_dashboard_summary():
     session = Session()
     traffic = session.query(TrafficResults).all()
