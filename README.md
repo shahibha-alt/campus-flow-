@@ -1,251 +1,116 @@
 # CampusFlow -- Activity Submission
 
-## 1. problem statement
+## 1. Problem Statement
 
-Build a web-based AI traffic and parking analytics application that
-processes uploaded videos to detect, classify and track vehicles,
-analyse traffic conditions, and monitor parking-space occupancy. The
-application uses a FastAPI + SQLite backend and a React + Vite frontend,
-with YOLO, OpenCV and ByteTrack for Computer Vision.
+Build a web-based AI traffic and parking analytics application that processes uploaded videos to detect, classify and track vehicles, analyse traffic conditions, and monitor parking-space occupancy.
 
-The project is planned for a team of 3 members over 11 days.
+The application uses a **FastAPI + SQLite backend** and a **React + Vite frontend**, with YOLO, OpenCV and ByteTrack for Computer Vision.
+
+The project is planned for a team of **3 members over 11 days**.
+
+---
 
 ## 2. Endpoint Tracker
 
-Fill in the implementation status as work progresses. Status: ✅ done ·
-🟡 in progress · ⬜ not started
+Fill in the implementation status as work progresses.
 
-  |---------------------------------------------------------------------------------------
-  \#          Method + path               Built       Rules       Connected   Who
-                                                      checked in  to React    
-                                                      `/docs`                 
-  ----------- --------------------------- ----------- ----------- ----------- -----------
-  E1          POST `/videos/upload`       ⬜          ⬜          ⬜          Member 2
+**Status:** ✅ Done · 🟡 In progress · ⬜ Not started
 
-  E2          GET `/videos`               ⬜          ⬜          ⬜          Member 2
+| ID | Method + Path | Built | Rules Checked in `/docs` | Connected to React | Who |
+|:--:|---|:--:|:--:|:--:|---|
+| E1 | `POST /videos/upload` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E2 | `GET /videos` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E3 | `GET /videos/{id}` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E4 | `POST /traffic/process/{id}` | ⬜ | ⬜ | ⬜ | Member 2 + Member 3 |
+| E5 | `GET /traffic/summary/{id}` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E6 | `GET /traffic/history` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E7 | `POST /parking/configure/{id}` | ⬜ | ⬜ | ⬜ | Member 2 + Member 3 |
+| E8 | `POST /parking/process/{id}` | ⬜ | ⬜ | ⬜ | Member 2 + Member 3 |
+| E9 | `GET /parking/summary/{id}` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E10 | `GET /parking/history` | ⬜ | ⬜ | ⬜ | Member 2 |
+| E11 | `GET /dashboard/summary` | ⬜ | ⬜ | ⬜ | Member 2 |
 
-  E3          GET `/videos/{id}`          ⬜          ⬜          ⬜          Member 2
-
-  E4          POST                        ⬜          ⬜          ⬜          Member 2 +
-              `/traffic/process/{id}`                                         Member 3
-
-  E5          GET `/traffic/summary/{id}` ⬜          ⬜          ⬜          Member 2
-
-  E6          GET `/traffic/history`      ⬜          ⬜          ⬜          Member 2
-
-  E7          POST                        ⬜          ⬜          ⬜          Member 2 +
-              `/parking/configure/{id}`                                       Member 3
-
-  E8          POST                        ⬜          ⬜          ⬜          Member 2 +
-              `/parking/process/{id}`                                         Member 3
-
-  E9          GET `/parking/summary/{id}` ⬜          ⬜          ⬜          Member 2
-
-  E10         GET `/parking/history`      ⬜          ⬜          ⬜          Member 2
-
-  E11         GET `/dashboard/summary`    ⬜          ⬜          ⬜          Member 2
-  ---------------------------------------------------------------------------------------
+---
 
 ## 3. Frontend Tracker
 
-  -----------------------------------------------------------------------------------
-  Part           Shows                Does              Uses           Who
-  -------------- -------------------- ----------------- -------------- --------------
-  Dashboard      Traffic and parking  Displays combined E11            Member 1
-                 metric cards,        analytics                        
-                 congestion status                                     
-                 and summary charts                                    
+| Part | Shows | Does | Uses | Who |
+|---|---|---|---|---|
+| Dashboard | Traffic and parking metric cards, congestion status and summary charts | Displays combined analytics | E11 | Member 1 |
+| Traffic | Traffic video results, vehicle counts, speed, density and congestion | Displays traffic analytics and annotated-video output | E4, E5, E6 | Member 1 |
+| Parking | Configured spaces, occupied/available spaces and occupancy percentage | Displays parking-space status and parking analytics | E7, E8, E9, E10 | Member 1 |
+| History | Historical traffic and parking records | Shows analytics across processing sessions and trend charts | E6, E10 | Member 1 |
+| Video Upload | Selected video name, module type and processing status | Uploads traffic or parking videos | E1, E2, E3 | Member 1 |
 
-  Traffic        Traffic video        Displays traffic  E4, E5, E6     Member 1
-                 results, vehicle     analytics and                    
-                 counts, speed,       annotated-video                  
-                 density and          output                           
-                 congestion                                            
-
-  Parking        Configured spaces,   Displays          E7, E8, E9,    Member 1
-                 occupied/available   parking-space     E10            
-                 spaces and occupancy status and                       
-                 percentage           parking analytics                
-
-  History        Historical traffic   Shows analytics   E6, E10        Member 1
-                 and parking records  across processing                
-                 and trend charts     sessions                         
-
-  Video upload   Selected video name, Uploads traffic   E1, E2, E3     Member 1
-                 module type and      or parking videos                
-                 processing status                                     
-  -----------------------------------------------------------------------------------
+---
 
 ## 4. Computer Vision and Analytics Tracker
 
-  -------------------------------------------------------------------------
-  Feature           Purpose           Planned             Responsible
-                                      implementation      member
-  ----------------- ----------------- ------------------- -----------------
-  Vehicle detection Detect vehicles   YOLO + OpenCV       Member 3
-                    in video frames                       
+| Feature | Purpose | Planned Implementation | Responsible Member |
+|---|---|---|---|
+| Vehicle Detection | Detect vehicles in video frames | YOLO + OpenCV | Member 3 |
+| Vehicle Classification | Categorise detected vehicles | YOLO detection classes | Member 3 |
+| Vehicle Tracking | Track vehicles across frames | ByteTrack | Member 3 |
+| Vehicle Counting | Count incoming and outgoing vehicles | Virtual line crossing | Member 3 |
+| Speed Estimation | Estimate vehicle speed | Camera calibration and pixel-to-distance conversion | Member 3 |
+| Density Analysis | Estimate traffic density in a selected region | Region of Interest (ROI) | Member 3 |
+| Congestion Classification | Classify traffic conditions | Density, speed and movement | Member 3 |
+| Parking Configuration | Define parking spaces | Polygon coordinates | Member 3 |
+| Parking Occupancy | Identify occupied and available spaces | Vehicle detection and polygon overlap | Member 3 |
 
-  Vehicle           Categorise        YOLO detection      Member 3
-  classification    detected vehicles classes             
-
-  Vehicle tracking  Track vehicles    ByteTrack           Member 3
-                    across frames                         
-
-  Vehicle counting  Count incoming    Virtual line        Member 3
-                    and outgoing      crossing            
-                    vehicles                              
-
-  Speed estimation  Estimate vehicle  Camera calibration  Member 3
-                    speed             and                 
-                                      pixel-to-distance   
-                                      conversion          
-
-  Density analysis  Estimate traffic  Region of Interest  Member 3
-                    density in a      (ROI)               
-                    selected region                       
-
-  Congestion        Classify traffic  Density, speed and  Member 3
-  classification    conditions        movement            
-
-  Parking           Define parking    Polygon coordinates Member 3
-  configuration     spaces                                
-
-  Parking occupancy Identify occupied Vehicle detection   Member 3
-                    and available     and polygon overlap 
-                    spaces                                
+---
 
 ## 5. Location Study and Evidence
 
-**Important evidence distinction:** The working classifications below
-are based on the current study plan. A "potential problem site" means
-the location should be investigated; it does not mean congestion has
-already been verified. Record observations and stakeholder feedback
-before presenting a situation as an established problem.
+**Important evidence distinction:** The working classifications below are based on the current study plan. A "potential problem site" means the location should be investigated; it does not mean congestion has already been verified.
 
-  Location           Working           Traffic/parking   CampusFlow use case
-                     classification    situation to      
-                                       study             
-                                       
-  Atria University,  Potential problem The narrow        Count
-  Hebbal             site              approach road and incoming/outgoing
-                                       limited main      vehicles, estimate
-                                       access point      speed and identify
-                                       observed by the   congestion periods.
-                                       team may cause    
-                                       vehicles to queue 
-                                       during student    
-                                       arrival and       
-                                       departure.        
+Record observations and stakeholder feedback before presenting a situation as an established problem.
 
-  Bangalore Baptist  Comparison site   Use the hospital  Compare internal
-  Hospital, Hebbal   -- internal flow  to compare        vehicle flow with
-                                       organised vehicle congestion on the
-                                       entry and         approach road.
-                                       movement within   
-                                       the premises.     
-                                       Congestion on     
-                                       surrounding       
-                                       Hebbal approach   
-                                       roads is a        
-                                       separate issue    
-                                       and should be     
-                                       supported by      
-                                       evidence.         
-
-  Pari Restaurant,   Potential problem Study peak-time   Count vehicles,
-  Rajajinagar        site              rush, vehicle     monitor parking
-                                       stopping,         occupancy and
-                                       pickup/drop-off   identify peak
-                                       activity and      dining periods.
-                                       parking           
-                                       availability.     
-                                       Verify the actual 
-                                       conditions        
-                                       through           
-                                       observation.      
-
-  ISKCON Temple,     Comparison site   Study visitor     Observe vehicle
-  Rajajinagar        -- visitor flow   movement, queues  entry/exit and
-                                       and parking       compare peak
-                                       arrangements      visitor periods
-                                       during busy       with vehicle
-                                       periods.          movement.
-
-  RES School,        Potential problem Investigate       Count vehicles
-  Prakash Nagar,     site              whether school    during school
-  Rajajinagar                          arrival and       timings and analyse
-                                       dispersal create  entry/exit
-                                       queues around the congestion.
-                                       access road when  
-                                       parent vehicles   
-                                       and school        
-                                       transport arrive  
-                                       together.         
-
-  BGS World School,  Potential problem Investigate       Measure traffic
-  Mahalakshmipuram   site              whether access    build-up and
-                                       space, roadside   parking/vehicle
-                                       stopping and      stopping patterns.
-                                       parking           
-                                       constraints       
-                                       affect school     
-                                       drop-off and      
-                                       pickup.           
-
+| Location | Working Classification | Traffic/Parking Situation to Study | CampusFlow Use Case |
+|---|---|---|---|
+| Atria University, Hebbal | Potential problem site | The narrow approach road and limited main access point observed by the team may cause vehicles to queue during student arrival and departure. | Count incoming/outgoing vehicles, estimate speed and identify congestion periods. |
+| Bangalore Baptist Hospital, Hebbal | Comparison site -- internal flow | Use the hospital to compare organised vehicle entry and movement within the premises. Congestion on surrounding Hebbal approach roads is a separate issue and should be supported by evidence. | Compare internal vehicle flow with congestion on the approach road. |
+| Pari Restaurant, Rajajinagar | Potential problem site | Study peak-time rush, vehicle stopping, pickup/drop-off activity and parking availability. Verify the actual conditions through observation. | Count vehicles, monitor parking occupancy and identify peak dining periods. |
+| ISKCON Temple, Rajajinagar | Comparison site -- visitor flow | Study visitor movement, queues and parking arrangements during busy periods. | Observe vehicle entry/exit and compare peak visitor periods with vehicle movement. |
+| RES School, Prakash Nagar, Rajajinagar | Potential problem site | Investigate whether school arrival and dispersal create queues around the access road when parent vehicles and school transport arrive together. | Count vehicles during school timings and analyse entry/exit congestion. |
+| BGS World School, Mahalakshmipuram | Potential problem site | Investigate whether access space, roadside stopping and parking constraints affect school drop-off and pickup. | Measure traffic build-up and parking/vehicle stopping patterns. |
 
 ### Evidence to Collect
 
--   Date and time of observation.
--   Exact location or road segment observed.
--   Approximate vehicle movement during the observation period.
--   Whether vehicles queue, stop roadside or block entry/exit.
--   Parking occupancy observed, where relevant.
--   Feedback from a traffic manager, security staff member or site
-    representative, if available.
+- Date and time of observation.
+- Exact location or road segment observed.
+- Approximate vehicle movement during the observation period.
+- Whether vehicles queue, stop roadside or block entry/exit.
+- Parking occupancy observed, where relevant.
+- Feedback from a traffic manager, security staff member or site representative, if available.
 
-Do not describe assumptions as confirmed findings. Add actual
-observations or stakeholder statements after the study.
+Do not describe assumptions as confirmed findings. Add actual observations or stakeholder statements after the study.
 
+**Sample Analytics:** Use clearly labelled sample analytics if AI processing is not ready. Explain that actual detection and analytics integration will follow.
 
+---
 
+## 6. Day 3--11 Development Summary
 
-Use clearly labelled sample analytics if AI processing is not ready.
-Explain that actual detection and analytics integration will follow.
+| Day | Main Focus | Expected Output |
+|:--:|---|---|
+| Day 3 | YOLO/OpenCV detection and backend AI integration | First working vehicle detection |
+| Day 4 | Classification, ByteTrack and saving results | Detection and tracking results |
+| Day 5 | Vehicle counting and traffic visualisation | Vehicle counting module |
+| Day 6 | Density and calibrated speed estimation | Traffic analytics |
+| Day 7 | Congestion classification and history | Complete traffic module |
+| Day 8 | Parking polygons and vehicle detection | Parking detection |
+| Day 9 | Parking occupancy and history | Smart parking module |
+| Day 10 | Integration and testing | Fully integrated application |
+| Day 11 | Documentation and final demonstration | Final project demonstration |
 
-## 7. Day 3--11 Development Summary
+---
 
-  -----------------------------------------------------------------------
-  Day                     Main focus              Expected output
-  ----------------------- ----------------------- -----------------------
-  Day 3                   YOLO/OpenCV detection   First working vehicle
-                          and backend AI          detection
-                          integration             
+## Project Team
 
-  Day 4                   Classification,         Detection and tracking
-                          ByteTrack and saving    
-                          results                 
-
-  Day 5                   Vehicle counting and    Vehicle counting module
-                          traffic visualisation   
-
-  Day 6                   Density and calibrated  Traffic analytics
-                          speed estimation        
-
-  Day 7                   Congestion              Complete traffic module
-                          classification and      
-                          history                 
-
-  Day 8                   Parking polygons and    Parking detection
-                          vehicle detection       
-
-  Day 9                   Parking occupancy and   Smart parking module
-                          history                 
-
-  Day 10                  Integration and testing Fully integrated
-                                                  application
-
-  Day 11                  Documentation and final Final project
-                          demonstration           demonstration
-  -----------------------------------------------------------------------
-
+| Member | Responsibility |
+|---|---|
+| Member 1 | React frontend and dashboard |
+| Member 2 | FastAPI backend and API integration |
+| Member 3 | Computer Vision and analytics |
 
