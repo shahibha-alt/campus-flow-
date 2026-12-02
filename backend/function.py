@@ -210,6 +210,35 @@ def configure_parking(video_id: int, spaces: list):
         "video_id": video_id,
         "spaces": spaces
         }
+
+def save_parking(video_id, occupied):
+    session = Session()
+    spaces = session.query(ParkingSpaces).filter(ParkingSpaces.video_id == video_id).all()
+    total = len(spaces)
+    if total == 0 or occupied > total:
+        session.close()
+        return None
+    for i, space in enumerate(spaces):
+        space.is_occupied = i < occupied
+    available = total - occupied
+    percentage = (occupied / total) * 100
+    result = ParkingResults(
+        video_id=video_id,
+        total_spaces=total,
+        occupied_spaces=occupied,
+        available_spaces=available,
+        occupancy_percentage=percentage)
+    session.add(result)
+    session.add(ParkingHistory(
+        video_id=video_id,
+        total_spaces=total,
+        occupied_spaces=occupied,
+        available_spaces=available,
+        occupancy_percentage=percentage
+    ))
+    session.commit()
+    session.close()
+    return True
     
 def get_parking_summary(video_id):
     session = Session()
