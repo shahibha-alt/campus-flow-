@@ -180,3 +180,33 @@ def get_traffic_history():
     session.close()
     return result
 
+#EC-7
+
+def configure_parking(video_id: int, spaces: list):
+    session = Session(engine)
+    video = session.query(Videos).filter(Videos.id == video_id).first()
+
+    if video is None:
+        session.close()
+        raise HTTPException(status_code=404, detail="Video not found")
+
+    if video.module_type != "parking":
+        session.close()
+        raise HTTPException(status_code=400, detail="This is not a parking video")
+
+    new_config = ParkingConfig(
+        video_id=video_id,
+        spaces=json.dumps(spaces)
+    )
+
+    session.add(new_config)
+    session.commit()
+    session.refresh(new_config)
+    config_id = new_config.id
+    session.close()
+    return {
+        "message": "Parking spaces configured successfully",
+        "config_id": config_id,
+        "video_id": video_id,
+        "spaces": spaces
+        }
