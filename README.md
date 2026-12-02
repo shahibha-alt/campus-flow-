@@ -257,65 +257,6 @@ CampusFlow/
 └── .gitignore
 ```
 
-CampusFlow/
-│
-├── backend/
-│   │
-│   ├── main.py
-│   ├── functions.py
-│   ├── requirements.txt
-│   │
-│   ├── campusflow.db
-│   │ 
-│   │
-│   └── uploads/
-│       ├── traffic/
-│       └── parking/
-│
-├── ai_engine/
-│   │
-│   ├── detection.py
-│   ├── tracking.py
-│   ├── traffic.py
-│   ├── parking.py
-│   └── video_processor.py
-│
-├── frontend/
-│   │
-│   ├── public/
-│   │
-│   ├── src/
-│   │   │
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── Sidebar.jsx
-│   │   │   └── MetricCard.jsx
-│   │   │
-│   │   ├── pages/
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Traffic.jsx
-│   │   │   ├── Parking.jsx
-│   │   │   └── History.jsx
-│   │   │
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   ├── api.js
-│   │   └── index.css
-│   │
-│   ├── package.json
-│   └── vite.config.js
-│
-├── sample_videos/
-│   ├── traffic/
-│   └── parking/
-│
-├── output/
-│   ├── annotated_videos/
-│   └── reports/
-│
-├── README.md
-└── .gitignore
-
 
 ## 6. Day 1--11 Development Summary
 
