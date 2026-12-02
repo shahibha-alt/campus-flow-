@@ -16,7 +16,7 @@ The project is planned for a team of 3 members over 11 days.
 Fill in the implementation status as work progresses. Status: ✅ done ·
 🟡 in progress · ⬜ not started
 
-  ---------------------------------------------------------------------------------------
+  |---------------------------------------------------------------------------------------
   \#          Method + path               Built       Rules       Connected   Who
                                                       checked in  to React    
                                                       `/docs`                 
