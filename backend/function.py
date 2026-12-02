@@ -1,0 +1,133 @@
+
+from sqlalchemy import Integer, String, Column, create_engine, DateTime, ForeignKey, Text
+from sqlalchemy.orm import Session, declarative_base
+from datetime import datetime
+from fastapi import HTTPException
+import json
+
+DB_PATH = "campusflow.db"
+
+engine = create_engine(f"sqlite:///{DB_PATH}")
+Base = declarative_base()
+
+
+# DATABASE MODELS 
+
+class Videos(Base):
+    __tablename__ = "videos"
+
+    id = Column(Integer, primary_key=True)
+    filename = Column(String)
+    file_path = Column(String)
+    module_type = Column(String)
+    uploaded_at = Column(DateTime, default=datetime.now)
+
+
+class TrafficAnalytics(Base):
+    __tablename__ = "traffic_analytics"
+
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    incoming = Column(Integer, default=0)
+    outgoing = Column(Integer, default=0)
+    cars = Column(Integer, default=0)
+    motorcycles = Column(Integer, default=0)
+    buses = Column(Integer, default=0)
+    trucks = Column(Integer, default=0)
+    average_speed = Column(Integer, nullable=True)
+    density = Column(String, nullable=True)
+    congestion = Column(String, nullable=True)
+    processed_at = Column(DateTime, default=datetime.now)
+
+
+class ParkingConfig(Base):
+    __tablename__ = "parking_config"
+
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    spaces = Column(Text)
+    configured_at = Column(DateTime, default=datetime.now)
+
+
+class ParkingAnalytics(Base):
+    __tablename__ = "parking_analytics"
+
+    id = Column(Integer, primary_key=True)
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    total_spaces = Column(Integer, default=0)
+    occupied_spaces = Column(Integer, default=0)
+    available_spaces = Column(Integer, default=0)
+    occupancy_percentage = Column(Integer, default=0)
+    processed_at = Column(DateTime, default=datetime.now)
+
+
+Base.metadata.create_all(engine)
+
+
+# EC-1
+def save_video(filename: str, file_path: str, module_type: str):
+    session = Session(engine)
+    new_video = Videos(filename=filename, file_path=file_path, module_type=module_type)
+    session.add(new_video)
+    session.commit()
+    session.refresh(new_video)
+    video_id = new_video.id
+    session.close()
+    return {"message": "Video uploaded successfully", "video_id": video_id}
+
+
+# EC-2
+def get_videos():
+    session = Session(engine)
+    videos = session.query(Videos).all()
+    result = []
+    for video in videos:
+        result.append({
+            "id": video.id,
+            "filename": video.filename,
+            "file_path": video.file_path,
+            "module_type": video.module_type,
+            "uploaded_at": video.uploaded_at
+        })
+
+    session.close()
+    return result
+
+
+# EC-3
+def get_video_by_id(video_id: int):
+    session = Session(engine)
+    video = session.query(Videos).filter(Videos.id == video_id).first()
+    if video is None:
+        session.close()
+        raise HTTPException(status_code=404, detail="Video not found")
+    result = {
+        "id": video.id,
+        "filename": video.filename,
+        "file_path": video.file_path,
+        "module_type": video.module_type,
+        "uploaded_at": video.uploaded_at
+    }
+
+    session.close()
+    return result
+
+
+# EC-4
+
+def process_traffic_video(video_id: int):
+    session = Session(engine)
+    video = session.query(Videos).filter(Videos.id == video_id).first()
+    if video is None:
+        session.close()
+        raise HTTPException(status_code=404, detail="Video not found")
+    if video.module_type != "traffic":
+        session.close()
+        raise HTTPException(status_code=400, detail="This is not a traffic video")
+
+    session.close()
+    return {
+        "message": "Traffic video is ready for AI processing",
+        "video_id": video_id,
+        "status": "AI processing not connected yet"
+    }
