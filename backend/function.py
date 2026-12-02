@@ -160,3 +160,23 @@ def get_traffic_summary(video_id: int):
     session.close()
     return data
 
+#EC-6
+
+def get_traffic_history():
+    session = Session(engine)
+    records = session.query(TrafficAnalytics).all()
+    result = []
+
+    for record in records:
+        result.append({
+            "video_id": record.video_id,
+            "incoming": record.incoming,
+            "outgoing": record.outgoing,
+            "density": record.density,
+            "congestion": record.congestion,
+            "processed_at": record.processed_at
+        })
+
+    session.close()
+    return result
+
