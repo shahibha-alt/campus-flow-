@@ -209,17 +209,6 @@ observations or stakeholder statements after the study.
 
 
 
-## 6. Presentation Milestone
-
-The presentation-ready application is expected to include:
-
--   React dashboard with navigation.
--   Traffic monitoring, Parking and History pages.
--   FastAPI backend running.
--   SQLite database with four planned tables.
--   11 planned API endpoints tested.
--   Frontend connected to backend.
--   Video upload demonstrated.
 
 Use clearly labelled sample analytics if AI processing is not ready.
 Explain that actual detection and analytics integration will follow.
@@ -260,35 +249,4 @@ Explain that actual detection and analytics integration will follow.
                           demonstration           demonstration
   -----------------------------------------------------------------------
 
-## 8. Proof of Work
 
-Add screenshots or recordings showing the actual progress of the
-project.
-
--   Dashboard:
--   Traffic page:
--   Parking page:
--   History page:
--   Swagger/API testing:
--   Video upload:
--   Vehicle detection or annotated video:
--   Parking occupancy result:
-
-Example:
-
-``` markdown
-![Dashboard screenshot](images/dashboard.png)
-```
-
-Replace the example image path with the actual screenshot path in the
-repository.
-
-## 9. Expected Outcome
-
-CampusFlow is expected to provide a web-based dashboard for uploaded
-traffic and parking videos, including vehicle detection and tracking,
-vehicle counts, traffic density and congestion analytics, parking
-occupancy and historical records.
-
-The final capabilities should be reported according to what has actually
-been implemented and tested.
