@@ -1,7 +1,7 @@
 # campus-flow-
 # CampusFlow -- Activity Submission
 
-## 1. PRD
+## 1. problem statement
 
 Build a web-based AI traffic and parking analytics application that
 processes uploaded videos to detect, classify and track vehicles,
@@ -46,10 +46,6 @@ Fill in the implementation status as work progresses. Status: ✅ done ·
 
   E11         GET `/dashboard/summary`    ⬜          ⬜          ⬜          Member 2
   ---------------------------------------------------------------------------------------
-
-*The endpoint list and ownership are based on the development plan.
-Update the status and team member names according to the actual work
-completed.*
 
 ## 3. Frontend Tracker
 
@@ -118,7 +114,6 @@ completed.*
   Parking occupancy Identify occupied Vehicle detection   Member 3
                     and available     and polygon overlap 
                     spaces                                
-  -------------------------------------------------------------------------
 
 ## 5. Location Study and Evidence
 
@@ -128,11 +123,10 @@ the location should be investigated; it does not mean congestion has
 already been verified. Record observations and stakeholder feedback
 before presenting a situation as an established problem.
 
-  --------------------------------------------------------------------------
   Location           Working           Traffic/parking   CampusFlow use case
                      classification    situation to      
                                        study             
-  ------------------ ----------------- ----------------- -------------------
+                                       
   Atria University,  Potential problem The narrow        Count
   Hebbal             site              approach road and incoming/outgoing
                                        limited main      vehicles, estimate
@@ -198,7 +192,7 @@ before presenting a situation as an established problem.
                                        affect school     
                                        drop-off and      
                                        pickup.           
-  --------------------------------------------------------------------------
+
 
 ### Evidence to Collect
 
