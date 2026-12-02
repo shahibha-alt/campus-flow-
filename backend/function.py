@@ -131,3 +131,32 @@ def process_traffic_video(video_id: int):
         "video_id": video_id,
         "status": "AI processing not connected yet"
     }
+
+
+#EC-5
+
+def get_traffic_summary(video_id: int):
+    session = Session(engine)
+    result = session.query(TrafficAnalytics).filter( TrafficAnalytics.video_id == video_id).order_by(TrafficAnalytics.id.desc()).first()
+
+    if result is None:
+        session.close()
+        raise HTTPException(status_code=404, detail="Traffic analytics not available")
+
+    data = {
+        "video_id": result.video_id,
+        "incoming": result.incoming,
+        "outgoing": result.outgoing,
+        "cars": result.cars,
+        "motorcycles": result.motorcycles,
+        "buses": result.buses,
+        "trucks": result.trucks,
+        "average_speed": result.average_speed,
+        "density": result.density,
+        "congestion": result.congestion,
+        "processed_at": result.processed_at
+    }
+
+    session.close()
+    return data
+
