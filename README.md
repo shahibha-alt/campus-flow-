@@ -198,35 +198,34 @@ Parking Video → YOLO Detection → Parking-Space Polygon Configuration → Veh
 
 ## 9. Complete Project File Structure
 
+
+## 9. Complete Project File Structure
+
+```text
 CampusFlow/
 │
 ├── backend/
-│   │
 │   ├── main.py
 │   ├── functions.py
 │   ├── requirements.txt
-│   │
 │   ├── campusflow.db
-│   │ 
 │   │
-│   └── uploads/
-│       ├── traffic/
-│       └── parking/
-│
-├── ai_engine/
+│   ├── uploads/
+│   │   ├── traffic/
+│   │   └── parking/
 │   │
-│   ├── detection.py
-│   ├── tracking.py
-│   ├── traffic.py
-│   ├── parking.py
+│   ├── ai_engine/
+│   │   ├── detection.py
+│   │   ├── tracking.py
+│   │   ├── traffic.py
+│   │   └── parking.py
+│   │
 │   └── video_processor.py
 │
 ├── frontend/
-│   │
 │   ├── public/
 │   │
 │   ├── src/
-│   │   │
 │   │   ├── components/
 │   │   │   ├── Navbar.jsx
 │   │   │   ├── Sidebar.jsx
@@ -240,9 +239,9 @@ CampusFlow/
 │   │   │
 │   │   ├── App.jsx
 │   │   ├── main.jsx
-│   │   ├── api.js
-│   │   └── index.css
+│   │   └── api.js
 │   │
+│   ├── index.css
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -256,6 +255,7 @@ CampusFlow/
 │
 ├── README.md
 └── .gitignore
+```
 
 
 ## 6. Day 1--11 Development Summary
